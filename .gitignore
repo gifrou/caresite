@@ -1,2 +1,7 @@
 /target
 /dist
+
+#SQLite databáze
+*.db
+*.db-wal
+*.db-shm

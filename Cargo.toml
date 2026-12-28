@@ -9,17 +9,17 @@ edition = "2021"
 name = "caresite"
 path = "src/main.rs"
 
-[features]
-server = []
-
 [[bin]]
 name = "server"
 path = "src/bin/server.rs"
 required-features = ["server"]
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-rocket = { version = "0.5.1", features = ["json"] }
-rusqlite = { version = "0.32", features = ["bundled"]}
+rocket = { version = "0.5.1", features = ["json"], optional = true}
+rusqlite = { version = "0.32", features = ["bundled"], optional = true}
+
+[features]
+server = ["dep:rocket", "dep:rusqlite"]
 
 [dependencies]
 leptos = { version = "0.7", features = ["csr"] }
