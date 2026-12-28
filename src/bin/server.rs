@@ -4,15 +4,38 @@ extern crate rocket;
 #[path = "../models.rs"]
 mod models;
 use models::Note;
-
+use rocket::request::{FromRequest, Outcome, Request};
+use std::env;
 use rocket::http::Status;
 use rocket::serde::json::Json;
 use rocket::{Build, Rocket, State};
 use rusqlite::{params, Connection};
 use std::sync::Mutex;
 
+// Struktura reprezentující ověřeného admina
+struct AdminKey;
+
 // Obal pro databázové spojení ve stavu Rocketu
 struct DbConn(Mutex<Connection>);
+
+#[rocket::async_trait]
+impl<'r> FromRequest<'r> for AdminKey {
+    type Error = ();
+
+    async fn from_request(req: &'r Request<'_>) -> Outcome<Self, Self::Error> {
+        // Načte očekávaný tajný klíč z proměnné ADMIN_KEY na serveru
+        let expected_key = match env::var("ADMIN_KEY") {
+            Ok(key) if !key.is_empty() => key,
+            _ => return Outcome::Error((Status::InternalServerError, ())),
+        };
+
+        // Zkontroluje hlavičku X-Admin-Key v příchozím požadavku
+        match req.headers().get_one("X-Admin-Key") {
+            Some(key) if key == expected_key => Outcome::Success(AdminKey),
+            _ => Outcome::Error((Status::Unauthorized, ())),
+        }
+    }
+}
 
 // READ: Načtení všech poznámek
 #[get("/notes")]
@@ -62,9 +85,9 @@ fn create_note(new_note: Json<Note>, db: &State<DbConn>) -> Result<Json<Note>, S
     Ok(Json(note))
 }
 
-// DELETE: Smazání poznámky podle ID
+// DELETE: Nyní vyžaduje platný AdminKey, jinak vrátí 401 Unauthorized
 #[delete("/notes/<id>")]
-fn delete_note(id: usize, db: &State<DbConn>) -> Status {
+fn delete_note(id: usize, _admin: AdminKey, db: &State<DbConn>) -> Status {
     let conn = match db.0.lock() {
         Ok(c) => c,
         Err(_) => return Status::InternalServerError,
@@ -76,7 +99,7 @@ fn delete_note(id: usize, db: &State<DbConn>) -> Status {
     };
 
     if rows_affected > 0 {
-        Status::Ok // 200 (zachováno podle vašeho původního kódu)
+        Status::Ok // 200
     } else {
         Status::NotFound // 404
     }
