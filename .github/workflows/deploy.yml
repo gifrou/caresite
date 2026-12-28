@@ -18,11 +18,11 @@ jobs:
       - name: Install Rust & WASM target
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: wasm32-unknown-unknown
-
+          targets: wasm32-unknown-unknow
+          
       - name: Install Trunk
-        uses: jetli/trunk-action@v0.5.0
-
+        uses: jetli/trunk-action@v0.5.0   
+           
       - name: Build release
         run: trunk build --release
 
@@ -36,3 +36,28 @@ jobs:
 
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
+  
+      - name: Build backend binary
+        run: cargo build --release --bin server
+
+      - name: Upload binary to VPS  
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "target/release/server"
+          target: "/opt/caresite/"
+          strip_components: 2    
+      
+      - name: Restart backend service at VPS
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            sudo systemctl stop caresite-backend || true
+            chmod +x /opt/caresite/server
+            sudo systemctl start caresite-backend
+            
