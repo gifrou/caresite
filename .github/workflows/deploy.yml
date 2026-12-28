@@ -38,7 +38,7 @@ jobs:
         uses: actions/deploy-pages@v4
   
       - name: Build backend binary
-        run: cargo build --release --bin server
+        run: cargo build --release --bin server --features server
 
       - name: Upload binary to VPS  
         uses: appleboy/scp-action@v0.1.7
