@@ -5,3 +5,7 @@
 *.db
 *.db-wal
 *.db-shm
+
+node_modules/
+package*.json
+curl_response

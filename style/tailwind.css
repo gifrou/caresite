@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen;
+  }
+}
+
+@layer components {
+  .obal {
+    @apply w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12;
+  }
+}
