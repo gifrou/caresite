@@ -10,7 +10,7 @@ fn Uvod() -> impl IntoView {
     view! {
                 
     // 2. Navigační lišta
-    <nav class="flex gap-6 border-b border-slate-200 dark:border-slate-800 pb-3 mb-8">
+    <nav class="flex gap-6 border-b border-slate-200 dark:bg-emerald-900/50 dark:border-emerald-800/80 pb-3 mb-8">
      <button
        type="button"
         on:click=move |_| set_zalozka.set(0)
@@ -54,7 +54,8 @@ fn Uvod() -> impl IntoView {
 
     <Show when=move || zalozka.get() == 2 >
         <h1 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">"Kontakt"</h1>
-        <p>"Kontaktovat mě můžete na mé zdi vzkazů."</p>
+          <p>"jan.brinar(zavinac)gmail.com"</p>
+       // <p>"Kontaktovat mě můžete na mé zdi vzkazů."</p>
     </Show>
 
     
@@ -76,7 +77,7 @@ fn Uvod() -> impl IntoView {
         byla už na revers její matky, hospitalizaci jsme však podstoupili všichni společně."</p>
         <p>""<strong>"Druhá"</strong>" hospitalizace v Plzni "<strong>"v říjnu 2024"</strong>" proběhla dramaticky. V momentě, kdy jsme se
         objevili s dcerou v nemocnici na Lochotíně, se nás ujala dětská revmatoložka Eva Skalická.
-        Skalická během krátkého vyšetření dceru prohlédla, podívala se na hybnost jejích rukou a krku
+        Paní Skalická během krátkého vyšetření dceru prohlédla, podívala se na hybnost jejích rukou a krku
         a vznesla diagnózu"<strong>" juvenilní ideopatická artritida"</strong>". ŠOK. Byli jsme hospitalizováni, tentokrát
         však velmi krátce. Matka Timey už druhý den ráno podepsala revers. Následoval kolotoč dalších
         vyšetření a konzultací. Z našeho bytu se stala ústředna, kde se od rána do večera řešila nemoc,
@@ -88,6 +89,19 @@ fn Uvod() -> impl IntoView {
         k doktorce Urbanové do Přeštic, ale nemohl jsem nic říct. Byl jsem zvyklý, že s autoritou jakým
         je doktor se nediskutuje. Situace zašla tak daleko, že Timea byla najednou bez léčby. Timea je
         bez léčby dodnes, dnes je 1.ledna 2027. " </p>
+
+        <p>"Výše uvedené nemá sloužit jako výtka lékařům. Jen uvádím věci tak, jak proběhly. Také mi určitou
+        dobu trvalo, než jsem se dokázal ozvat a říct MUDr. Urbanové pravdu. Byl to jeden z nejhorších momentů,
+        jelikož jsem věděl, že jednám proti vůli Pavly. S Pavlou se ovšem nedalo domluvit a to platí dodnes."</p>
+        <p>"V červnu 2025 jsem se rozhodl, že odejdu od rodiny na trvalo, abych mohl dceru léčit. Nikdo mi neřekl,
+        jak to mám udělat. Neexistoval žádný návod. Všechno co dělám se snažím dělat v nejlepším zájmu dcery tak,
+        aby dostávala svoji léčbu, na kterou má nárok - jde o léčbu biologickou. Bohužel se mi to příliš nedaří,
+        jelikož nemám dceru ve své nepřetržité péči. Existuje mezi mnou a Pavlou pravomocný rozsudek, který péči
+        upravuje podle naší dohody. Jelikož jsem však začal dceru léčit, Pavla odmítá nadále dceru vydávat. Tato
+        situace trvá od konce listopadu roku 2026 v návaznosti na oznámení, že jsem dceři biologickou léčbu podal.
+        Zanedlouho mě čeká další soudní stání, tedy Nový soudní rok, kde vznesu důležité podklady (důkazy), pro
+        své tvrzení, že biologická léčba je pro dceru přínosná a prakticky jediná možná. Jde defacto o poslední
+        naději v záchraně jejích kloubů."</p>
         
         
 
@@ -109,7 +123,7 @@ fn Artritida() -> impl IntoView {
         <p class="text-gray-700 leading-relaxed">
             "Dětské revma je onemocnění postihující klouby, ale také například oči. "
             "Tělo bojuje samo proti sobě, což se projevuje typickými obtížemi k nimž patří "
-            "povšechná ranní stuhlost, ochablost a únava, změna pohybových vzorců. "
+            "povšechenná ranní stuhlost, ochablost a únava, změna pohybových vzorců. "
             "Pokud se neléčí, tak dříve či později vede nemoc k trvalé invaliditě a i slepotě."
                                     
         </p>
@@ -157,11 +171,19 @@ fn Menu() -> impl IntoView {
 #[component]
 fn Kolena() -> impl IntoView {
     view! {
-        <article>
-            <section>
-                <p>"Kolena jsou to, oč tu běží??"</p>
-            </section>
-        </article>
+     <article>
+     <section>
+        
+        <h2 class="text-xl font-semibold mb-2">"Otoky kolen"</h2>
+        <p> "Mezi nejvýraznější projevy nemoci patří od počátku otoky obou kolen. Postihly
+        kolena naštěstí symetricky, jinak bys dnes dcera už nechodila. Otoky jsou tak mohutné,
+        že brání normálnímu pohybu kloubu v celé své ose rotace - tím pádem si dcera nesedne
+        do dřepu, snožmo přeskočí v 3,5 letech bačkoru. A to kvůli tomu, že se neléčí. Dcera
+        celkem aktivně cvičí, nicméně fyzioterapie, která stojí tisíce korun měsíčně a kterou
+        částečně hradím peněžně, nemá požadovaný efekt bez léčby jako takové. Kromě kolen
+        jsou nemocí zasaženy další větší i menší klouby v těle Timey. "</p>
+     </section>
+     </article>
     }
 }
 

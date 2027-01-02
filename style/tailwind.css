@@ -3,7 +3,7 @@
 
 @layer base {
   body {
-    @apply bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen;
+    @apply bg-white text-slate-900 dark:bg-emerald-950 dark:text-slate-100 antialiased min-h-screen;
   }
 }
 
